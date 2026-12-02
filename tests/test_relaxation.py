@@ -36,3 +36,15 @@ def test_no_thermal_drift():
     warm_t1 = t1(temperature_change=1, radical_rate=0)
     have = radical_rater(measured_t1=warm_t1, guessed_temp_change=1)
     assert numpy.isclose(have, 0)
+
+# TEST 6 hand-calculated check
+# 1/1.032 = 0.96899; + 0.0075 = 0.97649; 1/0.97649 = 1.0241 ms
+def test_warm_t1_matches_hand_calculation():
+    assert numpy.isclose(t1(temperature_change=1, base=1.032, slope=0.0075), 1.0241, atol=1e-4)
+
+# TEST 7 wrong calibration leaves a false radical signal
+# true slope 0.0075, assumed 0.004, warmed 10 K: leftover = 10 * (0.0075 - 0.004) = 0.035 per ms
+def test_wrong_slope_leaves_false_radical_rate():
+    warm_t1 = t1(temperature_change=10, slope=0.0075)
+    leftover = radical_rater(warm_t1, guessed_temp_change=10, slope=0.004)
+    assert numpy.isclose(leftover, 0.035)
