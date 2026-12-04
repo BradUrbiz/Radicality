@@ -3,11 +3,8 @@ import numpy
 # fade test
 
 # constants
-base_t1 = 1.032 # barbosa et al, one measured point: Data_v2, Figure_3_c cycle 2, 21.4 C (about 6% error)
-# how long m=0 bright last w/o heat or radicals
-
-trps = 0.0075 # barbosa et al, 1/ms per K. Assumed, data range: 0.001 to 0.009 (Figure_3_c fit)
-# thermal relxation per kelvin
+base_t1 = 2.80   # ms. Bare diamond at 20 C. Barbosa et al. 2024 (arXiv 2411.14454), Figure_S3, linear fit
+trps = 0.0041    # 1/ms per K. Same fit, +/- 0.0003. Fig 5b maps suggest up to about 0.0064
 
 # speed of m=0 fade w/ heat and radicals
 def t1(temperature_change=0, radical_rate=0, base=base_t1, slope=trps):
