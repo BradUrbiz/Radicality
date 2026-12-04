@@ -11,7 +11,7 @@ def test_same_seed_noise():
 # TEST 2 dip is where spin.py says?
 def test_dip_loco_match_spin():
     dip_spin = resonance_freq(nv_hamiltonian(temperature_change=5))[0]
-    assert numpy.isclose(dip_SPIN, zfs + sspk * 5)
+    assert numpy.isclose(dip_spin, zfs + sspk * 5)
 
 # TEST 3 true temp via > photons
 def test_photons_to_true_temp():
