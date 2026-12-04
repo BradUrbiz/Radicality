@@ -1,5 +1,5 @@
 import numpy
-from scipy import *
+from scipy import curve_fit
 from radicality.relaxation import base_t1, fade_curve
 
 # photon noise make perfect fade curve to measurement w/ counting noise
