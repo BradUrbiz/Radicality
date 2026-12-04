@@ -1,5 +1,5 @@
 import numpy
-from scipy import curve_fit
+from scipy.optimize import curve_fit
 from radicality.relaxation import base_t1, fade_curve
 
 # photon noise make perfect fade curve to measurement w/ counting noise
@@ -27,16 +27,16 @@ def fit_t1(tau_time, measured_glow, photons=1000):
     error = numpy.sqrt(counts) / photons
 
     # t1 value to match curve to data
-    best, covariance = curve_fit(measured_glow. tau, fade_curve, absolute_sigma=True, sigma=error, p0=[base_t1], bounds=(1e-6, numpy.inf))
+    best, covariance = curve_fit(fade_curve, tau, measured_glow, absolute_sigma=True, sigma=error, p0=[base_t1], bounds=(1e-6, numpy.inf))
 
     return best[0], numpy.sqrt(covariance[0][0])
 
 # precise?
-def t1_precise(t1_time, photons, trails=200, seed=0, tau_time=tau_og):
+def t1_precise(t1_time, photons, trials=200, seed=0, tau_time=tau_og):
     # repeat noisy measure and fit t1
     rng = numpy.random.default_rng(seed)
     t1s = []
-    for i in range(trails):
+    for i in range(trials):
        glow = noisy_fade_curve(tau_time, t1_time, photons, seed=seed + i)
        fitted_t1, _ = fit_t1(tau_time, glow, photons)
        t1s.append(fitted_t1)
