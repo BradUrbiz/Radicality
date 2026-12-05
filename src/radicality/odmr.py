@@ -24,7 +24,7 @@ def noisy_odmr(freq, temperature_change, photons=1000000, seed=None):
     return counts / photons
 
 # read temp change
-def measure_temp(freq, measured_glow, photons=1000000):
+def measure_temp(freq, measured_glow, photons=1000000, slope=sspk):
     # pass wrong to test bad fit
     counts = numpy.maximum(measured_glow * photons, 1)
     error = numpy.sqrt(counts) / photons

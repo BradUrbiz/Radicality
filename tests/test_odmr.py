@@ -1,6 +1,6 @@
 import numpy
 from radicality.spin import nv_hamiltonian, resonance_freq, zfs, sspk
-from radicality.odmr import noisy_odmr, measure_temperature, temperature_precision, freq_og, odmr_dip
+from radicality.odmr import noisy_odmr, measure_temp, temperature_precision, freq_og, odmr_dip
 
 # TEST 1 same seed = same noise
 def test_same_seed_noise():
@@ -16,5 +16,5 @@ def test_dip_loco_match_spin():
 # TEST 3 true temp via > photons
 def test_photons_to_true_temp():
     glow = noisy_odmr(freq_og, 5, photons=10000000000, seed=1)
-    reading, error = measure_temperature(freq_og, glow, photons=10000000000)
+    reading, error = measure_temp(freq_og, glow, photons=10000000000)
     assert numpy.isclose(reading, 5, atol=0.1)
