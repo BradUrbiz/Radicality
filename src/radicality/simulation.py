@@ -31,7 +31,23 @@ def many_samples(radical_rate, temperature_change, trials, photons_t1, photons_o
 
 # flag threshold per method, healthy no temp change
 # flagged abt 5% 
-
 def thresholds(trials, photons_t1, photons_odmr, seed0=10000000,false_alarm=0.05, **settings):
     healthy = many_samples(0, 0, trials, photons_t1, photons_odmr, seed0, **settings)
     return numpy.percentile(healthy, 100 * (1 - false_alarm), axis=0)
+
+# fraction of samples flagged as toxic
+def flag_rate(estimates, thresholds):
+    return numpy.mean(estimates > thresholds, axis=0)
+
+# cut false alarm by?
+def cutting(estimates, thresholds):
+    flag_isa, flag_dalawa, _ = flag_rate(estimates, thresholds)
+    return (flag_isa - flag_dalawa) / flag_isa if flag_isa > 0 else numpy.nan
+
+# 95% confidence, resample sample
+def reduction_confidence(estimates, thresholds, resamples=1000, seed=0):
+    rng = numpy.random.default_rng(seed)
+    item = len(estimates)
+    values = [cutting(estimates[rng.integers(0, item, item)], thresholds)
+              for _ in range(resamples)]
+    return numpy.nanpercentile(values, [2.5, 97.5])
