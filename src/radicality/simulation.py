@@ -22,3 +22,15 @@ def single_sample(radical_rate, temperature_change, photons_t1, photons_odmr, se
     dalawa = radical_rater(fitted_t1, temp_reading) # w/ correction
     tatlo = radical_rater(fitted_t1, temperature_change) # perfect thermometer
     return isa, dalawa, tatlo
+
+# many samples
+def many_samples(radical_rate, temperature_change, trials, photons_t1, photons_odmr, seed0=0, **settings):
+    rows = [single_sample(radical_rate, temperature_change, photons_t1, photons, odmr, seed0 + i, **settings) for i in range(trials)]
+    return numpy.array(rows) # column isa dalawa at tatlo
+
+# flag threshold per method, healthy no temp change
+# flagged abt 5% 
+
+def thresholds(trials, photons_t1, photons_odmr, seed0=10000000,false_alarm=0.05, **settings):
+    healthy = many_samples(0, 0, trials, photons_t1, photons_odmr, seed0, **settings)
+    return numpy.percentile(healthy, 100 * (1 - false_alarm), axis=0)
