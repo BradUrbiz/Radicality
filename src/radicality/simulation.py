@@ -2,6 +2,7 @@ import numpy
 from radicality.noise import noisy_fade_curve, fit_t1, tau_og
 from radicality.relaxation import t1, radical_rater, trps
 from radicality.odmr import noisy_odmr, freq_og, measure_temp
+from radicality.spin import sspk
 
 # sim samples, est radical w/ and w/o thermometer
 
@@ -25,7 +26,7 @@ def single_sample(radical_rate, temperature_change, photons_t1, photons_odmr, se
 
 # many samples
 def many_samples(radical_rate, temperature_change, trials, photons_t1, photons_odmr, seed0=0, **settings):
-    rows = [single_sample(radical_rate, temperature_change, photons_t1, photons, odmr, seed0 + i, **settings) for i in range(trials)]
+    rows = [single_sample(radical_rate, temperature_change, photons_t1, photons_odmr, seed0 + i, **settings) for i in range(trials)]
     return numpy.array(rows) # column isa dalawa at tatlo
 
 # flag threshold per method, healthy no temp change
