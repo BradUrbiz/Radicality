@@ -31,7 +31,7 @@ def many_samples(radical_rate, temperature_change, trials, photons_t1, photons_o
 
 # flag threshold per method, healthy no temp change
 # flagged abt 5% 
-def thresholds(trials, photons_t1, photons_odmr, seed0=10000000,false_alarm=0.05, **settings):
+def get_thresholds(trials, photons_t1, photons_odmr, seed0=10000000,false_alarm=0.05, **settings):
     healthy = many_samples(0, 0, trials, photons_t1, photons_odmr, seed0, **settings)
     return numpy.percentile(healthy, 100 * (1 - false_alarm), axis=0)
 
@@ -51,3 +51,13 @@ def reduction_confidence(estimates, thresholds, resamples=1000, seed=0):
     values = [cutting(estimates[rng.integers(0, item, item)], thresholds)
               for _ in range(resamples)]
     return numpy.nanpercentile(values, [2.5, 97.5])
+
+# whole experiment for one setting
+def experiment(temperature_change, photons_t1, photons_odmr, trials=500,
+    thresholds=None, threshold_trials=1000, seed0=0, **settings):
+    if thresholds is None:
+        thresholds = get_thresholds(threshold_trials, photons_t1, photons_odmr, **settings)
+    healthy = many_samples(0, temperature_change, trials, photons_t1, photons_odmr, seed0, **settings)
+    flag_isa, flag_dalawa, flag_tatlo = flag_rate(healthy, thresholds)
+    low, high = reduction_confidence(healthy, thresholds)
+    return {"flag_uncorrected": flag_isa, "flag_corrected": flag_dalawa, "flag_perfect": flag_tatlo, "reduction": cutting(healthy, thresholds), "confidence_interval_low": low, "confidence_interval_high": high}
