@@ -33,6 +33,8 @@ def many_samples(radical_rate, temperature_change, trials, photons_t1, photons_o
 # flagged abt 5% 
 def get_thresholds(trials, photons_t1, photons_odmr, seed0=10000000,false_alarm=0.05, **settings):
     healthy = many_samples(0, 0, trials, photons_t1, photons_odmr, seed0, **settings)
+
+    # return percentile cutoff where only false alarm fraction of healthy samples exceed
     return numpy.percentile(healthy, 100 * (1 - false_alarm), axis=0)
 
 # fraction of samples flagged as toxic
@@ -41,7 +43,10 @@ def flag_rate(estimates, thresholds):
 
 # cut false alarm by?
 def cutting(estimates, thresholds):
+    # unpacking
     flag_isa, flag_dalawa, _ = flag_rate(estimates, thresholds)
+
+    # fractional false alarm drop of nan if zero samples
     return (flag_isa - flag_dalawa) / flag_isa if flag_isa > 0 else numpy.nan
 
 # 95% confidence, resample sample
@@ -55,9 +60,14 @@ def reduction_confidence(estimates, thresholds, resamples=1000, seed=0):
 # whole experiment for one setting
 def experiment(temperature_change, photons_t1, photons_odmr, trials=500,
     thresholds=None, threshold_trials=1000, seed0=0, **settings):
+    # check for custom thresholds, else compute from healthy samples
     if thresholds is None:
         thresholds = get_thresholds(threshold_trials, photons_t1, photons_odmr, **settings)
     healthy = many_samples(0, temperature_change, trials, photons_t1, photons_odmr, seed0, **settings)
     flag_isa, flag_dalawa, flag_tatlo = flag_rate(healthy, thresholds)
+
+    # computer lower and upper bounds of confidence interval
     low, high = reduction_confidence(healthy, thresholds)
+
+    # return all false positive rates, reduction, and confidence interval via dictionary
     return {"flag_uncorrected": flag_isa, "flag_corrected": flag_dalawa, "flag_perfect": flag_tatlo, "reduction": cutting(healthy, thresholds), "confidence_interval_low": low, "confidence_interval_high": high}
