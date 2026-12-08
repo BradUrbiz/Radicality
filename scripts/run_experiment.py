@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 # add imports
 from radicality.simulation import experiment, get_thresholds
-from radicilaty.odmr import temperature_precision
+from radicaliaty.odmr import temperature_precision
 
 # settings
 # run_experiment.py = full run (longer)
@@ -47,7 +47,7 @@ def add_row(label, scenario, temperature_change, photons_odmr, sigma_t, result):
                  "ci_low": result["confidence_interval_low"],
                  "ci_high": result["confidence_interval_high"]})
 
-# warming + thermometer precision,  both scenarios
+# warming + thermometer precision, both scenarios
 for scenario, photons_t1 in scenarios.items():
     for photons_odmr in thermometer_photons:
         # precision for the figure axis
