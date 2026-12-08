@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 # add imports
 from radicality.simulation import experiment, get_thresholds
-from radicaliaty.odmr import temperature_precision
+from radicality.odmr import temperature_precision
 
 # settings
 # run_experiment.py = full run (longer)
