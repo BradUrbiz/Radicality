@@ -34,7 +34,8 @@ def test_thermometer_fixes_big_warming():
     assert result["flag_perfect"] < 0.12        # perfect thermometer: close to the 5% baseline
 
 # wrong thermometer calibration leaves > false alarms
-# same experiment twice, second w/ thermometer's slope 24% steepdef test_wrong_calibration_leaves_more_false_alarms():
+# same experiment twice, second w/ thermometer's slope 24% steep
+def test_wrong_calibration_leaves_more_false_alarms():
     good = experiment(10, photons_t1, 1_000_000_000, trials=400, threshold_trials=600)
     bad = experiment(10, photons_t1, 1_000_000_000, trials=400, threshold_trials=600, odmr_slope_guess=-92e-6) # very precise
     
