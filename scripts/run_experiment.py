@@ -25,3 +25,11 @@ scenarios = {"precise": 10000, "noisy": 100}
 warming = {"precise": [1, 2, 3, 5, 7, 10], "noisy": [5, 10, 15, 20]}
 thermometer_photons = [1000000, 10000000, 100000000, 1000000000]
 # more warming for impact to show
+
+
+# main test
+main = {"scenario": "precise", "temperature_change": 5, "photons_odmr": 10000000}
+# hypothesis supported only if the lower end of the 95% interval on
+# reduction is above 0.80 
+
+rows = [] # results in here, to be saved to CSV
