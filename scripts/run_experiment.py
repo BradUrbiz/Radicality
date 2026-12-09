@@ -9,6 +9,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 # add imports
 from radicality.simulation import experiment, get_thresholds
 from radicality.odmr import temperature_precision
+from radicality.spin import sspk
+from radicality.relaxation import trps
 
 # settings
 # run_experiment.py = full run (longer)
@@ -62,3 +64,36 @@ for scenario, photons_t1 in scenarios.items():
                                 thresholds=thresholds)
             add_row("sweep", scenario, item, photons_odmr, sigma_t, result)
         print("done", scenario, "thermometer photons", photons_odmr)
+
+
+# controls at primary condition
+m = main
+photons_t1 = scenarios[m["scenario"]]
+sigma_t = temperature_precision(5, m["photons_odmr"], trials=100)
+
+# each control changes 1 thing, else = same
+# zero warming = correction != false alarms 
+# slope +-25% = thermometer kelvin-per-shift conversion is wrong
+# slope +-30%: the thermal t1 slope we correct with is wrong
+controls = {
+    "zero_warming": dict(temperature_change=0),
+    "thermometer_slope_plus_25pct": dict(temperature_change=m["temperature_change"],
+                                         odmr_slope_guess=sspk * 1.25),
+    "thermometer_slope_minus_25pct": dict(temperature_change=m["temperature_change"],
+                                          odmr_slope_guess=sspk * 0.75),
+    "thermal_slope_plus_30pct": dict(temperature_change=m["temperature_change"],
+                                     trps_guess=trps * 1.3),
+    "thermal_slope_minus_30pct": dict(temperature_change=m["temperature_change"],
+                                      trps_guess=trps * 0.7),
+}
+for name, settings in controls.items():
+    warming = settings.pop("temperature_change")     # warming is own input, rest are settings
+    result = experiment(warming, photons_t1, m["photons_odmr"], trials=trials,
+                        threshold_trials=threshold_trials, **settings)
+    add_row(name, m["scenario"], warming, m["photons_odmr"], sigma_t, result)
+
+# save everything
+with open(results_folder / "results.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+    writer.writeheader()
+    writer.writerows(rows)
