@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "radicality"
+version = "0.1.0"
+description = "An Integrated Nanodiamond ODMR Thermometry and T1 Relaxometry Engine for Mitigating Thermal False Positives in Preclinical Toxicity Screening"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Brad Urbiztondo" }
+]
+dependencies = [
+    "numpy",
+    "scipy",
+    "qutip",
+    "matplotlib"
+]
+
+[project.urls]
+Homepage = "https://github.com/BradUrbiz/Radicality"
+Repository = "https://github.com/BradUrbiz/Radicality"
+
+[tool.setuptools.packages.find]
+where = ["src"]
