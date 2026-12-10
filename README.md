@@ -10,10 +10,14 @@ An open-source Python quantum-sensing simulator (`QuTiP`, `NumPy`, `SciPy`) mode
 
 *Formulated prior to running the full experiment.*
 
-* **Hypothesis:** Pairing $T_1$ relaxometry with ODMR thermometry reduces temperature-induced false positives by more than **80%**:
-  $$\text{Reduction} = \frac{\text{Flag}_{\text{uncorrected}} - \text{Flag}_{\text{corrected}}}{\text{Flag}_{\text{uncorrected}}}$$
-* **Primary Condition & Decision Rule:** Precise $T_1$ ($\approx 4\%$ precision, $10{,}000$ $T_1$ photons), $+5\text{ K}$ warming, and ODMR precision $\sigma_T \approx 0.55\text{ K}$ ($10^7$ ODMR photons), calibrated against a 5% healthy false-alarm baseline. Supported only if the lower bound of the 95% bootstrap confidence interval exceeds **0.80**.
-* **Simulation Scope:** `scripts/run_experiment.py` evaluates **45 conditions** (`40` sweep cells across precise/noisy $T_1$, warming levels, and ODMR photon budgets + `5` calibration/null controls) with `1,000` test trials per condition and `2,000`-trial baseline calibrations (`74,000` simulated measurements total).
+- **Hypothesis:** Pairing $T_1$ relaxometry with ODMR thermometry reduces temperature-induced false positives by more than **80%**:
+
+```math
+\text{Reduction} = \frac{\text{Flag}_{\text{uncorrected}} - \text{Flag}_{\text{corrected}}}{\text{Flag}_{\text{uncorrected}}}
+```
+
+- **Primary Condition & Decision Rule:** Precise $T_1$ ($\approx 4\%$ precision, $10{,}000$ $T_1$ photons), $+5\text{ K}$ warming, and ODMR precision $\sigma_T \approx 0.55\text{ K}$ ($10^7$ ODMR photons), calibrated against a 5% healthy false-alarm baseline. Supported only if the lower bound of the 95% bootstrap confidence interval exceeds **0.80**.
+- **Simulation Scope:** `scripts/run_experiment.py` evaluates **45 conditions** (`40` sweep cells across precise/noisy $T_1$, warming levels, and ODMR photon budgets + `5` calibration/null controls) with `1,000` test trials per condition and `2,000`-trial baseline calibrations (`74,000` simulated measurements total).
 
 ---
 
@@ -27,9 +31,9 @@ An open-source Python quantum-sensing simulator (`QuTiP`, `NumPy`, `SciPy`) mode
 | **ODMR correction** ($T_1$ + ODMR) | **5.8%** | **0.872 (0.842 to 0.903)** | **95.8%** |
 | **Perfect thermometer** (oracle $\Delta T$) | **6.0%** | 0.868 | **95.7%** |
 
-* **Hypothesis supported:** The lower 95% confidence interval bound (`0.842`) clears `0.80` and reaches **~98%** of the `0.890` theoretical ceiling ($1 - 0.05 / 0.454$), with only a 4.2-point sensitivity trade-off.
-* **Regime boundaries:** Reduction meets the 80% target from **5 K upward** (`0.87` at `5 K`, `0.91` at `7 K`, `0.93` at `10 K`) and stays invariant (`0.86–0.87`) across ODMR precision from `0.06 K` to `1.75 K`. In the noisy $T_1$ regime ($\approx 40\%$ precision, `100` photons), shot noise masks thermal drift (`6.5%` to `10.4%` uncorrected up to `+20 K`), making correction unnecessary.
-* **Calibration controls:** Zero warming holds at `5.0%` false alarms. Under-correcting slopes by 25–30% drops reduction to `0.69–0.77`, while over-correcting pushes healthy flags below baseline (`2.7%–2.9%`), which risks masking true radicals.
+- **Hypothesis supported:** The lower 95% confidence interval bound (`0.842`) clears `0.80` and reaches **~98%** of the `0.890` theoretical ceiling ($1 - 0.05 / 0.454$), with only a 4.2-point sensitivity trade-off.
+- **Regime boundaries:** Reduction meets the 80% target from **5 K upward** (`0.87` at `5 K`, `0.91` at `7 K`, `0.93` at `10 K`) and stays invariant (`0.86–0.87`) across ODMR precision from `0.06 K` to `1.75 K`. In the noisy $T_1$ regime ($\approx 40\%$ precision, `100` photons), shot noise masks thermal drift (`6.5%` to `10.4%` uncorrected up to `+20 K`), making correction unnecessary.
+- **Calibration controls:** Zero warming holds at `5.0%` false alarms. Under-correcting slopes by 25–30% drops reduction to `0.69–0.77`, while over-correcting pushes healthy flags below baseline (`2.7%–2.9%`), which risks masking true radicals.
 
 ---
 
@@ -46,12 +50,16 @@ Radicality/
 All random seeds are fixed for exact reproducibility:
 
 ```bash
-python3 -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate          # macOS / Linux
+# .venv\Scripts\activate           # Windows
+
 pip install -r requirements.txt
 python -m pytest                   # Run 27 unit tests
 python scripts/run_experiment.py   # Run full 45-condition study (--fast for quick check)
 python scripts/visuals.py          # Generate Figures 1–4 in results/visuals/
 ```
+
 ---
 
 ## Limitations & Sources
