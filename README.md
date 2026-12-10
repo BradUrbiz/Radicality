@@ -15,7 +15,9 @@ An open-source Python quantum-sensing simulator (`QuTiP`, `NumPy`, `SciPy`) mode
 ```math
 \text{Reduction} = \frac{\text{Flag}_{\text{uncorrected}} - \text{Flag}_{\text{corrected}}}{\text{Flag}_{\text{uncorrected}}}
 ```
+
 <br>
+
 - **Primary Condition & Decision Rule:** Precise $T_1$ ($\approx 4\%$ precision, $10{,}000$ $T_1$ photons), $+5\text{ K}$ warming, and ODMR precision $\sigma_T \approx 0.55\text{ K}$ ($10^7$ ODMR photons), calibrated against a 5% healthy false-alarm baseline. Supported only if the lower bound of the 95% bootstrap confidence interval exceeds **0.80**.
 - **Simulation Scope:** `scripts/run_experiment.py` evaluates **45 conditions** (`40` sweep cells across precise/noisy $T_1$, warming levels, and ODMR photon budgets + `5` calibration/null controls) with `1,000` test trials per condition and `2,000`-trial baseline calibrations (`74,000` simulated measurements total).
 
