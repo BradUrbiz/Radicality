@@ -1,0 +1,2 @@
+toxic samples caught at 5 K warming, radical rate 0.05 per ms
+uncorrected 1.000  corrected 0.958  perfect 0.957
