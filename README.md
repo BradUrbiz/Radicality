@@ -1,4 +1,4 @@
-# Radicality
+# Radicality [![PyPI version](https://img.shields.io/pypi/v/radicality.svg)](https://pypi.org/project/radicality/)
 
 **An Integrated Nanodiamond ODMR Thermometry and T<sub>1</sub> Relaxometry Engine for Mitigating Thermal False Positives in Preclinical Toxicity Screening**
 
@@ -41,6 +41,21 @@ An open-source Python quantum-sensing simulator (`QuTiP`, `NumPy`, `SciPy`) mode
 
 ## Quickstart & Structure
 
+### Option 1: Install from PyPI (Library Usage)
+
+```bash
+pip install radicality
+```
+
+```python
+from radicality.simulation import experiment
+
+res = experiment(temperature_change=5, photons_t1=10_000, photons_odmr=10_000_000)
+print(res["reduction"], res["confidence_interval_low"], res["confidence_interval_high"])
+```
+
+### Option 2: Clone Repo (Full 45-Condition Study & Figures)
+
 ```text
 Radicality/
 ├── src/radicality/       # spin.py, relaxation.py, odmr.py, noise.py, simulation.py
@@ -52,11 +67,13 @@ Radicality/
 All random seeds are fixed for exact reproducibility:
 
 ```bash
+git clone [https://github.com/BradUrbiz/Radicality.git](https://github.com/BradUrbiz/Radicality.git)
+cd Radicality
 python -m venv .venv
 source .venv/bin/activate          # macOS / Linux
 # .venv\Scripts\activate           # Windows
 
-pip install -r requirements.txt
+pip install -e .
 python -m pytest                   # Run 27 unit tests
 python scripts/run_experiment.py   # Run full 45-condition study (--fast for quick check)
 python scripts/visuals.py          # Generate Figures 1–4 in results/visuals/
