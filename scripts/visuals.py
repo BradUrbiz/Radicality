@@ -38,12 +38,13 @@ for ax, scenario in zip(axes, ["precise", "noisy"]):
     ax.plot(warming, [r["flag_corrected"] for r in data], "s-", label="Thermometer correction")
     ax.plot(warming, [r["flag_perfect"] for r in data], "^--", label="Perfect thermometer")
     ax.axhline(baseline, color="gray", linestyle=":", label="5% baseline")
-    ax.set_title(f"{scenario.capitalize()} T1 Measurement") # capital letter precise and noisy
+    ax.set_ylim(0, 1.0) # bottom margin so no sit on x axis
+    ax.set_title(f"{scenario.capitalize()} $T_1$ Measurement") # capital letter precise and noisy, SUBSCRIPT T1
     ax.set_xlabel("Warming (K)")
-axes[0].set_ylabel("Healthy samples wrongly flagged")
+axes[0].set_ylabel("False-positive rate") 
 axes[0].legend(fontsize=8)
 fig.tight_layout()
-fig.savefig(visuals_folder / "figure1_false_alarms_vs_warming.png", dpi=150)
+fig.savefig(visuals_folder / "figure1_false_alarms_vs_warming.pdf") 
 plt.close(fig)
 
 
@@ -62,16 +63,16 @@ ax.plot(warming, ceiling, "k:", label="Best possible")
 ax.axhline(0.80, color="red", linestyle="--", label="80% target")
 ax.set_xlabel("Warming (K)")
 ax.set_ylabel("Reduction in false alarms")
-ax.set_title("Precise T1, thermometer 0.55 K")
+ax.set_title("Precise $T_1$, thermometer 0.55 K") # subscript t1
 ax.legend(fontsize=8)
 fig.tight_layout()
-fig.savefig(visuals_folder / "figure2_reduction_vs_warming.png", dpi=150)
+fig.savefig(visuals_folder / "figure2_reduction_vs_warming.pdf") 
 plt.close(fig)
 
 # FIGURE 3 heatmap, reduction by warming and thermometer precision (precise t1)
 photons_list = sorted({r["photons_odmr"] for r in rows if r["label"] == "sweep"})
 sigmas = [sweep("precise", p)[0]["sigma_t_kelvin"] for p in photons_list]
-warmings = [r["temperature_change"] for r in sweep("precise", photons_list[0])]
+warmings = [int(r["temperature_change"]) for r in sweep("precise", photons_list[0])] # INT TICKS SO NO .0
 grid = [[r["reduction"] for r in sweep("precise", p)] for p in photons_list]
 
 fig, ax = plt.subplots(figsize=(6, 4))
@@ -86,10 +87,10 @@ for i, row in enumerate(grid): # each value in cell
                 color="white" if value < 0.6 else "black", fontsize=8)
 ax.set_xlabel("Warming (K)")
 ax.set_ylabel("Thermometer precision (K)")
-ax.set_title("Reduction in False Alarms (Precise T1)")
+ax.set_title("Reduction in False Alarms (Precise $T_1$)") # subscript t1
 fig.colorbar(image, label="Reduction")
 fig.tight_layout()
-fig.savefig(visuals_folder / "figure3_heatmap.png", dpi=150)
+fig.savefig(visuals_folder / "figure3_heatmap.pdf") 
 plt.close(fig)
 
 # FIGURE 4 happens when calibration is wrong
@@ -102,14 +103,20 @@ values = [by_name[n]["flag_corrected"] for n in names]
 uncorrected = by_name["thermometer_slope_plus_25pct"]["flag_uncorrected"]
 
 fig, ax = plt.subplots(figsize=(7, 4))
-ax.bar(labels, values)
-ax.axhline(baseline, color="gray", linestyle=":", label="5% baseline")
+bars = ax.bar(labels, values) # save bars to put value labels on top
+ax.axhline(baseline, color="gray", linestyle=":", label="5% baseline", zorder=1) # PUT BASELINE BEHIND BARS/LABELS
 ax.axhline(uncorrected, color="red", linestyle="--", label="No correction at 5 K")
-ax.set_ylabel("Healthy samples wrongly flagged (corrected)")
+ax.set_ylim(0, 0.50) # headroom at top 
+# exact numbers above each bar (or above 5% line so baseline does not clip text)
+for bar, val in zip(bars, values):
+    y_pos = max(val, baseline) + 0.008 # lift labels above 5% baseline if bar is shorter
+    ax.text(bar.get_x() + bar.get_width() / 2, y_pos, f"{val:.3f}",
+            ha="center", va="bottom", fontsize=8)
+ax.set_ylabel("False-positive rate (corrected)") 
 ax.set_title("Controls at the Primary Condition")
 ax.legend(fontsize=8)
 fig.tight_layout()
-fig.savefig(visuals_folder / "figure4_controls.png", dpi=150)
+fig.savefig(visuals_folder / "figure4_controls.pdf") # vector pdf cuz overleaf
 plt.close(fig)
 
 # make sure
