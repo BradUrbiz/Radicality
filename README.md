@@ -94,4 +94,17 @@ python scripts/visuals.py          # Generate Figures 1–6 in results/visuals/
 ---
 
 **Author:** Brad Urbiztondo  
-*All spin-Hamiltonian modeling, simulation code, experimental design, and statistical validation were written and verified by the author; LLM tools were used solely for syntax debugging and documentation formatting.*
+*Thanks to the Quantum Computing Research So
+ciety (formerly Do Quantum) at the University of Maryland,
+College Park, for providing the foundational quantum comput
+ing background and mentorship needed for this project, with
+special appreciation to Ben and Wilson for their consistent
+guidance and availability. I also expresse gratitude
+to the faculty of the Quantum Technology Center (QTC) at the
+University of Maryland, particularly Dr. John Blanchard and
+Dr. Ronald Walsworth, for clarifying the scope of this work.
+Finally, credit is due to Mosinmiloluwa Ojeyomi for introduc
+ing the foundational paper by Zhang et al. that inspired
+Radicality. The open-source simulation code is available at
+https://github.com/BradUrbiz/Radicality, and the thermal
+calibration uses data from Zenodo record 14715400.
