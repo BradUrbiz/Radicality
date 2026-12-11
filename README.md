@@ -67,7 +67,7 @@ Radicality/
 All random seeds are fixed for exact reproducibility:
 
 ```bash
-git clone [https://github.com/BradUrbiz/Radicality.git](https://github.com/BradUrbiz/Radicality.git)
+git clone https://github.com/BradUrbiz/Radicality.git
 cd Radicality
 python -m venv .venv
 source .venv/bin/activate          # macOS / Linux
@@ -76,18 +76,22 @@ source .venv/bin/activate          # macOS / Linux
 pip install -e .
 python -m pytest                   # Run 27 unit tests
 python scripts/run_experiment.py   # Run full 45-condition study (--fast for quick check)
-python scripts/visuals.py          # Generate Figures 1–4 in results/visuals/
+python scripts/visuals.py          # Generate Figures 1–6 in results/visuals/
 ```
 
 ---
 
 ## Limitations & Sources
 
-- **Limitations:** Computer simulation without paired lab $T_1$/ODMR/radical data; radical toxicity is modeled as an added decay rate (`0.05 ms⁻¹`) instead of a chemical concentration; assumed ODMR dip shape (`10 MHz` width, `3%` depth); single-exponential $T_1$ decay (`2.80 ms` slow component, skipping Barbosa et al.'s `0.23 ms` fast component); linear bulk-diamond temperature slope (`0.0041 ms⁻¹K⁻¹`); identical starting $T_1$ across all samples; and fixed `2,000`-trial baseline cutoffs during bootstrap resampling.
+- **Limitations:** This is a computational simulation without paired laboratory $T_1$, ODMR, and radical-concentration measurements. Radical toxicity is modeled as an added decay rate (`0.05 ms⁻¹`) rather than a chemical concentration, with assumed ODMR dip parameters (`10 MHz` half-width, `3%` depth), single-exponential $T_1$ decay (`2.80 ms` slow component, omitting Barbosa et al.'s `0.23 ms` fast component), a linear bulk-diamond temperature slope (`0.0041 ms⁻¹K⁻¹`), uniform baseline $T_1$ across samples, and fixed `2,000`-trial baseline thresholds during bootstrap resampling.
 - **Data & Literature:**
-  - **Acosta et al. (2010)**, ***Phys. Rev. Lett.*** 104, 070801 - NV zero-field splitting temperature shift (`-74.2 kHz/K`).
-  - **Barbosa et al. (2024)**, *"Probing the fluctuating magnetic field of Fe-triazole spin-crossover thin-layers with nitrogen-vacancy centers in diamond"* (***arXiv:2411.14454***; dataset `Data_v2` at [Zenodo 14715400](https://zenodo.org/records/14715400)) - bare-diamond baseline $T_1 = 2.80\text{ ms}$ and thermal relaxation slope $0.0041\text{ ms}^{-1}\text{K}^{-1}$.
-  - **Barbosa et al. (2024)**, *"Temperature dependence of charge conversion during NV-center relaxometry in nanodiamond,"* ***Phys. Rev. Research*** 6, 023078 - temperature-driven $T_1$ shortening in nanodiamonds.
-  - **Doherty et al. (2013)**, ***Phys. Rep.*** 528, 1 - ground-state zero-field splitting (`2.87 GHz`) and electron gyromagnetic ratio (`28 GHz/T`).
-  - **Zhang et al. (2024)**, ***PNAS*** (`10.1073/pnas.2317921121`) - tissue-level $T_1$ noise (`~30-40%`) used to set the noisy-$T_1$ test regime.
-- **Author:** Developed by **Brad Urbiztondo**. AI tools were used as a debugging assistant and helped in the creation of this README; all physics modeling, architecture, validation, and final code in this repository were written and validated by the author.
+  - **Acosta et al. (2010)**, *Phys. Rev. Lett.* 104, 070801 — NV zero-field splitting temperature shift (`-74.2 kHz/K`).
+  - **Barbosa et al. (2024)**, "Probing the fluctuating magnetic field of Fe-triazole spin-crossover thin-layers with nitrogen-vacancy centers in diamond" (*arXiv:2411.14454*; dataset `Data_v2` at [Zenodo 14715400](https://zenodo.org/records/14715400)) — bare-diamond baseline $T_1 = 2.80\text{ ms}$ and thermal relaxation slope $0.0041\text{ ms}^{-1}\text{K}^{-1}$.
+  - **Barbosa et al. (2024)**, "Temperature dependence of charge conversion during NV-center relaxometry in nanodiamond," *Phys. Rev. Research* 6, 023078 — temperature-driven $T_1$ shortening in nanodiamonds.
+  - **Doherty et al. (2013)**, *Phys. Rep.* 528, 1 — ground-state zero-field splitting (`2.87 GHz`) and electron gyromagnetic ratio (`28 GHz/T`).
+  - **Zhang et al. (2024)**, *PNAS* (`10.1073/pnas.2317921121`) — tissue-level $T_1$ noise (`~30–40%`) used to calibrate the noisy-$T_1$ regime.
+
+---
+
+**Author:** Brad Urbiztondo  
+*All spin-Hamiltonian modeling, simulation code, experimental design, and statistical validation were written and verified by the author; LLM tools were used solely for syntax debugging and documentation formatting.*
